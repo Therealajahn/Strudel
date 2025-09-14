@@ -1,0 +1,63 @@
+setcpm(120/4)
+
+
+const lead = (pattern) => (
+		note(pattern)
+	 .sound("piano")
+	 .lpf("<800 500 400 600>")
+	 .delay(".2:.02:.3")
+	 .room(1)
+	 .postgain(1.2)
+	 ._pianoroll()
+)
+
+const coLead = (pattern) => (
+	note(pattern)
+ .sound("xylophone_soft_ff").lpf("<400 800 400 200>")                  
+ .delay("2:.1:.6")
+ .room(1).roomsize(1)
+ .roomfade(3)
+ .orbit(2)
+ .postgain(1.2)
+ ._pianoroll()
+)
+
+const kick = (pattern) => (
+ sound(pattern)
+	.bank("rolandtr808")
+	.distort("3:1")
+	.room(.5).roomdim(2000)
+  .orbit(3)
+  .postgain(2)
+	._pianoroll()
+)
+
+const clap = (pattern) => (
+ sound(pattern)
+	.bank("rolandtr808")
+	.distort("4:2")
+	.room(1).roomdim(200)
+	.orbit(4)
+  .postgain(.3)
+	._pianoroll()
+)
+
+const leadP = "<f3 c3 [ f2 c2 ]> <a e>/4"
+const leadEx = cat(
+	"a b c", 
+	"<f e eb fb>",
+);
+
+const kickP = "<[- bd bd bd] - [bd bd] - >*4";
+const kickEx = "<- - - bd - - bd bd - bd - bd>*4";
+
+const clapP = "< - cp>*4";
+const clapEx = "<- - - - - cp - - - cp - cp>*4";
+
+$:lead(leadP)
+$:coLead(leadP)
+$:kick(kickP)
+$:clap(clapP)
+
+
+
